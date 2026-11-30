@@ -20,9 +20,7 @@ local.properties
 
 /.kotlin/
 
-/app/google-services.json
 
-**/google-services.json
 
 *.jks
 
