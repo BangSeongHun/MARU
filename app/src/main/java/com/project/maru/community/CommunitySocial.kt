@@ -13,6 +13,7 @@ object CommunitySocial {
     const val REPORTS = "communityReports"
     val reportReasons = arrayOf("욕설 및 비방", "광고 및 홍보", "부적절한 콘텐츠", "허위 정보", "개인정보 노출", "기타")
 
+    // 공감 상태와 공감 수를 한 번에 저장한다.
     fun setLiked(postId: String, liked: Boolean): Task<Boolean> {
         val uid = requireNotNull(auth.currentUser).uid
         val postRef = db.collection(CommunityFirestore.POSTS).document(postId)
@@ -40,6 +41,7 @@ object CommunitySocial {
         }
     }
 
+    // 본인 글은 제외하고 같은 계정의 조회는 한국 날짜 기준 하루 한 번만 센다.
     fun recordView(postId: String): Task<Void> {
         val uid = requireNotNull(auth.currentUser).uid
         val ref = db.collection(CommunityFirestore.POSTS).document(postId)
@@ -57,6 +59,7 @@ object CommunitySocial {
         }
     }
 
+    // 새 댓글을 저장할 때 다른 사람이 쓴 글이면 작성자 알림도 함께 만든다.
     fun addComment(comment: CommunityComment): Task<Void> {
         val uid = requireNotNull(auth.currentUser).uid
         val parent = db.collection(CommunityFirestore.POSTS).document(comment.postId)
@@ -78,6 +81,7 @@ object CommunitySocial {
         }
     }
 
+    // 게시글 ID와 사용자 ID를 묶어 같은 글을 중복 신고하지 못하게 한다.
     fun report(postId: String, reason: String): Task<Boolean> {
         val uid = requireNotNull(auth.currentUser).uid
         val parent = db.collection(CommunityFirestore.POSTS).document(postId)

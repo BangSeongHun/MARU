@@ -17,3 +17,19 @@ local.properties
 # Keep local test sources out of version control
 /app/src/androidTest/
 /app/src/test/
+
+/.kotlin/
+
+/app/google-services.json
+
+**/google-services.json
+
+*.jks
+
+*.keystore
+
+/keystore.properties
+
+/secrets.properties
+
+/Maru/

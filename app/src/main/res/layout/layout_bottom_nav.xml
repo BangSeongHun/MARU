@@ -4,7 +4,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="72dp"
+    android:layout_height="80dp"
     android:orientation="horizontal"
     android:background="#FFFFFF">
 
@@ -18,8 +18,8 @@
         android:gravity="center">
 
         <ImageView
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/ic_nav_home"
             app:tint="#F0506E"
             android:contentDescription="홈" />
@@ -27,9 +27,9 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
             android:text="홈"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textColor="#F0506E" />
     </LinearLayout>
 
@@ -43,8 +43,8 @@
         android:gravity="center">
 
         <ImageView
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/ic_nav_event"
             app:tint="#666666"
             android:contentDescription="체험·행사" />
@@ -52,9 +52,9 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
             android:text="체험·행사"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textColor="#666666" />
     </LinearLayout>
     <!-- 교육 -->
@@ -67,8 +67,8 @@
         android:gravity="center">
 
         <ImageView
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/ic_menu_book"
             app:tint="#666666"
             android:contentDescription="교육" />
@@ -76,9 +76,9 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
             android:text="교육"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textColor="#666666" />
     </LinearLayout>
 
@@ -92,8 +92,8 @@
         android:gravity="center">
 
         <ImageView
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/ic_nav_community"
             app:tint="#666666"
             android:contentDescription="커뮤니티" />
@@ -101,9 +101,9 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
             android:text="커뮤니티"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textColor="#666666" />
     </LinearLayout>
 
@@ -117,8 +117,8 @@
         android:gravity="center">
 
         <ImageView
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/ic_nav_mypage"
             app:tint="#666666"
             android:contentDescription="마이페이지" />
@@ -126,9 +126,9 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
             android:text="마이페이지"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textColor="#666666" />
     </LinearLayout>
 

@@ -98,6 +98,7 @@ class MyInfoFragment : Fragment(R.layout.fragment_my_info) {
             }
     }
 
+    // 입력한 이름과 선택한 성별을 내 계정 정보에 저장한다.
     private fun saveAccountName(userId: String) {
         if (!profileReady || !binding.buttonSaveMyInfo.isEnabled) return
         val current = binding

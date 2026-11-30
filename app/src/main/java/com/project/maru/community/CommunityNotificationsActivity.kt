@@ -80,6 +80,7 @@ class CommunityNotificationsActivity : AppCompatActivity() {
         ScheduleSync.unsubscribe(scheduleChanged)
         super.onStop()
     }
+    // 커뮤니티 알림과 일정 알림을 합쳐 최근 시간순으로 보여준다.
     private fun render() {
         val uid = auth.currentUser?.uid
         val rows = if (uid == null || uid != account) emptyList() else {
@@ -102,6 +103,7 @@ class CommunityNotificationsActivity : AppCompatActivity() {
             else -> "읽지 않은 알림 ${rows.count { !it.read }}개 · 일정·공감·댓글"
         }
     }
+    // 삭제 확인 후 알림만 지우고 원래 게시글과 일정은 유지한다.
     private fun confirmDelete(row: NotificationRow) {
         val uid = account ?: return
         if (auth.currentUser?.uid != uid) return
@@ -135,6 +137,7 @@ class CommunityNotificationsActivity : AppCompatActivity() {
             }.show()
     }
 
+    // 알림을 읽음 처리하고 연결된 일정이나 게시글을 연다.
     private fun open(row: NotificationRow) {
         val uid = account ?: return
         if (auth.currentUser?.uid != uid) return

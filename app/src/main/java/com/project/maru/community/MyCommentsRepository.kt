@@ -15,7 +15,9 @@ object MyCommentsRepository {
     fun load(uid: String, isActive: () -> Boolean, onSuccess: (List<MyCommentItem>) -> Unit,
              onFailure: (Exception) -> Unit) {
         val items = mutableListOf<MyCommentItem>()
+        // 화면을 나갔거나 계정이 바뀌면 이어서 조회하지 않는다.
         fun active() = isActive() && auth.currentUser?.uid == uid
+        // 게시글을 50개씩 읽고 각 게시글에서 내 댓글만 찾는다.
         fun loadPage(after: DocumentSnapshot?) {
             if (!active()) return
             var query = db.collection(CommunityFirestore.POSTS).orderBy(FieldPath.documentId()).limit(50)
@@ -31,6 +33,7 @@ object MyCommentsRepository {
                             .thenBy { it.comment.postId }.thenBy { it.comment.id }))
                         return
                     }
+                    // 한꺼번에 너무 많이 요청하지 않도록 게시글 10개씩 댓글을 조회한다.
                     val batch = posts.drop(start).take(10)
                     val requests = batch.map { post ->
                         post.reference.collection(CommunityFirestore.COMMENTS)

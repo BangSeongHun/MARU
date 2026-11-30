@@ -10,6 +10,7 @@ import java.util.Locale
 
 class MyCommentViewHolder(private val binding: ItemMyCommentBinding,
                           private val onClick: (MyCommentItem) -> Unit) : RecyclerView.ViewHolder(binding.root) {
+    // 내 댓글과 원래 게시글 제목을 함께 표시한다.
     fun bind(item: MyCommentItem) = with(binding) {
         textPostTitle.text = item.postTitle.ifBlank { "게시글 보기" }
         textComment.text = item.comment.content

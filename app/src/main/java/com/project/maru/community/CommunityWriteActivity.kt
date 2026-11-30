@@ -98,6 +98,7 @@ class CommunityWriteActivity : AppCompatActivity() {
             ?: "${auth.currentUser?.displayName?.takeIf { it.isNotBlank() } ?: "마루 이용자"} · 등록 전 미리보기"
     }
 
+    // 수정 화면에서는 기존 게시글 내용을 입력란에 채운다.
     private fun loadEditingPost() {
         setFormEnabled(false)
         binding.tvStatus.text = "수정할 글을 불러오는 중…"
@@ -136,6 +137,7 @@ class CommunityWriteActivity : AppCompatActivity() {
             }
     }
 
+    // 입력 내용을 확인한 뒤 새 글 등록과 기존 글 수정을 구분한다.
     private fun savePost() {
         if (!binding.btnSave.isEnabled) return
         val title = binding.etTitle.text.toString().trim()
@@ -177,7 +179,7 @@ class CommunityWriteActivity : AppCompatActivity() {
                 authorName = if (displayName.isNullOrBlank()) "마루 이용자" else displayName,
                 createdAt = System.currentTimeMillis(), imageKey = selectedImage, childAge = childPicker.selectedAge
             )
-            // 팀 코드의 중복 등록 방지 transaction을 사용하고 대표 이미지도 저장한다.
+            // 같은 글이 중복 등록되지 않도록 transaction으로 대표 이미지와 함께 저장한다.
             CommunityRepository.createPost(post)
         } else {
             // 삭제된 글을 다시 만드는 일이 없도록 수정은 update()를 사용한다.

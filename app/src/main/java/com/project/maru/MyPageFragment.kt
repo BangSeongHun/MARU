@@ -91,6 +91,7 @@ class MyPageFragment : Fragment(R.layout.fragment_mypage) {
         super.onDestroyView()
     }
 
+    // 내 정보에서 저장한 부모 성별로 프로필 이미지를 표시한다.
     private fun loadProfileAvatar() {
         val current = _binding ?: return
         val request = ++profileRequest
@@ -186,6 +187,7 @@ class MyPageFragment : Fragment(R.layout.fragment_mypage) {
             }
     }
 
+    // 현재 로그인한 사용자의 댓글을 불러와 내 댓글 탭에 표시한다.
     private fun loadMyComments() {
         val current = _binding ?: return
         val request = ++loadNumber

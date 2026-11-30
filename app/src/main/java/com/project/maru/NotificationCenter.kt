@@ -19,6 +19,7 @@ internal object NotificationCenter {
     }
     fun isDismissed(context: Context, uid: String, item: Schedule) =
         preferences(context).getBoolean("hidden/" + key(uid, item), false)
+    // 일정 자체는 남겨두고 알림 목록과 상태 표시줄에서만 지운다.
     fun dismiss(context: Context, uid: String, item: Schedule) {
         preferences(context).edit().putBoolean("hidden/" + key(uid, item), true).apply()
         androidx.core.app.NotificationManagerCompat.from(context).cancel("$uid/${item.id}", 0)

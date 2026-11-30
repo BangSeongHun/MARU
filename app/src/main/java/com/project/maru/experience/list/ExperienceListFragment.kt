@@ -98,7 +98,7 @@ class ExperienceListFragment : Fragment(R.layout.fragment_experience_list) {
                 .setItems(regions) { _, index ->
                     regionButton.text = "${regions[index]}  ⌄"
                     adapter.filterRegion(regions[index])
-                }.setNegativeButton(android.R.string.cancel, null).show()
+                }.setNegativeButton(R.string.cancel, null).show()
         }
 
         favorites.onChanged = {

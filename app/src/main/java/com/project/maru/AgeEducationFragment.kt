@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.view.View
 import android.view.LayoutInflater
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -22,6 +23,7 @@ class AgeEducationFragment : Fragment(R.layout.fragment_age_edu) {
 
         val title = view.findViewById<TextView>(R.id.tvAgeEducationTitle)
         val description = view.findViewById<TextView>(R.id.tvAgeEducationDescription)
+        val categoryScroll = view.findViewById<HorizontalScrollView>(R.id.scrollAgeCategories)
         val activityList = view.findViewById<LinearLayout>(R.id.layoutEducationActivities)
         val sourceLink = view.findViewById<TextView>(R.id.tvEducationSource)
         val tabs = listOf(
@@ -45,6 +47,12 @@ class AgeEducationFragment : Fragment(R.layout.fragment_age_edu) {
                 ))
             }
 
+            // 부모 가이드처럼 오른쪽에 있는 탭도 선택하면 화면 안으로 보여준다.
+            val selectedTab = view.findViewById<TextView>(tabs.first { it.first == recommendation.key }.second)
+            selectedTab.post {
+                val position = selectedTab.left - (categoryScroll.width - selectedTab.width) / 2
+                categoryScroll.smoothScrollTo(position.coerceAtLeast(0), 0)
+            }
             title.text = recommendation.title
             description.text = recommendation.description
             activityList.removeAllViews()

@@ -4,7 +4,7 @@
         <TextView android:layout_width="40dp" android:layout_height="40dp" android:text="☺" android:gravity="center" android:textSize="23sp" android:background="@drawable/community_avatar" android:textColor="@color/community_action" android:importantForAccessibility="no" style="@style/CommunityText" />
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="12dp">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/tvAuthor" android:text="" android:layout_weight="1" style="@style/CommunityFieldLabel" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/tvAuthor" android:maxLines="1" android:ellipsize="end" android:text="" android:layout_weight="1" style="@style/CommunityFieldLabel" />
                 <TextView android:layout_width="44dp" android:layout_height="32dp" android:id="@+id/btnDelete" android:text="삭제" android:gravity="center" android:textColor="@color/community_action" android:visibility="gone" android:clickable="true" android:focusable="true" style="@style/CommunityMuted" />
             </LinearLayout>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvChildAge" android:text="" android:visibility="gone" style="@style/CommunityMuted" />

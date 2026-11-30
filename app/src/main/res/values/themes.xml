@@ -17,6 +17,12 @@
         <item name="android:color">@android:color/transparent</item>
     </style>
 
+    <!-- 선택한 탭만 글자가 커져 가장자리에서 잘리지 않게 크기를 맞춘다. -->
+    <style name="NavLabelText" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
     <!-- 카테고리 버튼 -->
     <style name="CategoryBox">
         <item name="android:layout_width">0dp</item>

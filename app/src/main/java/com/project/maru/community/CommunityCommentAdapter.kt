@@ -14,6 +14,7 @@ class CommunityCommentViewHolder(
     private val currentUser: String,
     private val onDelete: (CommunityComment) -> Unit
 ) : RecyclerView.ViewHolder(binding.root) {
+    // 댓글 내용과 작성자 정보를 댓글 항목에 채운다.
     fun bind(item: CommunityComment) = with(binding) {
         tvAuthor.text = if (item.authorName.isBlank()) "마루 이용자" else item.authorName
         tvChildAge.visibility = if (item.childAge >= 0) View.VISIBLE else View.GONE

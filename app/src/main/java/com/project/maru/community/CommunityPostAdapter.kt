@@ -19,6 +19,7 @@ class CommunityPostViewHolder(
     private val commentCounts: MutableMap<String, Long>
 ) : RecyclerView.ViewHolder(binding.root) {
     private var bindNumber = 0
+    // 게시글 한 개의 내용을 목록 항목에 채운다.
     fun bind(item: CommunityPost) = with(binding) {
         val number = ++bindNumber
         CommunityImages.show(ivRepresentative, item.imageKey)

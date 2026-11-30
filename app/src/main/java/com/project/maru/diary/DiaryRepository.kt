@@ -26,6 +26,7 @@ object DiaryDates {
 object DiaryRepository {
     fun entries(uid: String) = db.collection("users").document(uid).collection("diaries")
 
+    // 처음 읽은 수정 시각과 비교해 다른 화면에서 바뀐 일기를 덮어쓰지 않는다.
     fun save(uid: String, date: LocalDate, mood: String, content: String, original: DiaryEntry?) =
         db.runTransaction { transaction ->
             val ref = entries(uid).document(date.toString())
@@ -43,6 +44,7 @@ object DiaryRepository {
             null
         }
 
+    // 삭제 전에도 수정 시각을 확인해 바뀐 기록을 실수로 지우지 않는다.
     fun delete(uid: String, entry: DiaryEntry) = db.runTransaction { transaction ->
         val ref = entries(uid).document(entry.date)
         val current = transaction.get(ref)

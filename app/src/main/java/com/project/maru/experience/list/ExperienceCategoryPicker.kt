@@ -46,7 +46,7 @@ internal object ExperienceCategoryPicker {
                     select(index)
                     dialog.dismiss()
                 }
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.cancel, null)
                 .show()
         }
     }

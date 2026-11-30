@@ -60,7 +60,9 @@
             <TextView
                 android:id="@+id/tvMyInfoEmail"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="wrap_content"
+                android:minHeight="50dp"
+                android:paddingVertical="12dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_mypage_profile"
                 android:gravity="center_vertical"

@@ -15,8 +15,8 @@
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvTitle" android:text="" android:textSize="18sp" android:textIsSelectable="true" android:lineSpacingExtra="3dp" style="@style/CommunityHeading" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp" android:gravity="center_vertical">
                 <TextView android:layout_width="22dp" android:layout_height="wrap_content" android:text="☺" android:textColor="@color/community_action" style="@style/CommunityText" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/tvOwner" android:text="" android:textSize="12sp" style="@style/CommunityMuted" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/tvDate" android:text="" android:layout_marginStart="8dp" style="@style/CommunityMuted" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/tvOwner" android:layout_weight="1" android:maxLines="1" android:ellipsize="end" android:text="" android:textSize="12sp" style="@style/CommunityMuted" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/tvDate" android:maxLines="1" android:text="" android:layout_marginStart="8dp" style="@style/CommunityMuted" />
             </LinearLayout>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvChildAge" android:text="" android:layout_marginTop="4dp" android:visibility="gone" style="@style/CommunityMuted" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/ownerActions" android:orientation="horizontal" android:gravity="end" android:visibility="gone" android:layout_marginTop="6dp">

@@ -91,6 +91,7 @@ class DiaryEditorActivity : DiaryActivity() {
             }
     }
 
+    // 감정 선택 항목을 만들고 누른 감정을 저장할 값으로 지정한다.
     private fun makeMoods() {
         for (mood in DiaryMood.entries) {
             val item = ItemDiaryMoodBinding.inflate(layoutInflater, binding.layoutMoods, false)
@@ -118,6 +119,7 @@ class DiaryEditorActivity : DiaryActivity() {
             } else null
         }
     }
+    // 감정과 본문을 확인하고 선택한 날짜의 일기를 저장한다.
     private fun save() {
         if (!ready || busy || !active()) return
         val content = binding.etContent.text.toString().trim()

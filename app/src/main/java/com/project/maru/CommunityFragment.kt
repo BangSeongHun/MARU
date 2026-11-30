@@ -23,6 +23,11 @@ import com.project.maru.community.CommunityWriteActivity
 import com.project.maru.databinding.FragmentCommunityBinding
 
 class CommunityFragment : Fragment(R.layout.fragment_community) {
+    companion object {
+        // 닫기 상태는 현재 앱 실행 중에만 유지한다.
+        private var introClosed = false
+    }
+
     private var _binding: FragmentCommunityBinding? = null
     private val binding get() = requireNotNull(_binding)
     private lateinit var adapter: CommunityPostAdapter
@@ -60,10 +65,9 @@ class CommunityFragment : Fragment(R.layout.fragment_community) {
         binding.categoryConcern.setOnClickListener { selectCategory("고민상담") }
         binding.categoryLocal.setOnClickListener { selectCategory("꿀팁정보") }
 
-        val prefs = requireContext().getSharedPreferences("community_ui", 0)
-        binding.introBanner.visibility = if (prefs.getBoolean("intro_closed", false)) View.GONE else View.VISIBLE
+        binding.introBanner.visibility = if (introClosed) View.GONE else View.VISIBLE
         binding.btnCloseBanner.setOnClickListener {
-            prefs.edit().putBoolean("intro_closed", true).apply()
+            introClosed = true
             binding.introBanner.visibility = View.GONE
         }
         binding.spinnerSort.adapter = ArrayAdapter(requireContext(), R.layout.community_spinner_item, listOf("최신순", "공감순")).apply {
@@ -100,6 +104,7 @@ class CommunityFragment : Fragment(R.layout.fragment_community) {
         super.onDestroyView()
     }
 
+    // 카테고리를 바꾸면 검색어와 정렬 조건도 함께 적용한다.
     private fun selectCategory(category: String) {
         this.category = category
         val tabs = listOf(
@@ -125,6 +130,7 @@ class CommunityFragment : Fragment(R.layout.fragment_community) {
         applySearch()
     }
 
+    // 로그인 상태를 확인하고 게시글을 불러온다.
     private fun loadPosts() {
         val currentBinding = _binding ?: return
         if (auth.currentUser == null) {
@@ -149,12 +155,12 @@ class CommunityFragment : Fragment(R.layout.fragment_community) {
         })
     }
 
+    // 조회 결과에 맞춰 게시글 수와 빈 목록 안내를 바꾼다.
     private fun showCount(count: Int) {
         val currentBinding = _binding ?: return
         currentBinding.tvSectionTitle.text = if (currentBinding.spinnerSort.selectedItemPosition == 1) "인기 게시글" else "최근 게시글"
         currentBinding.layoutEmpty.visibility = if (postsLoaded && count == 0) View.VISIBLE else View.GONE
-        val closed = requireContext().getSharedPreferences("community_ui", 0).getBoolean("intro_closed", false)
-        currentBinding.introBanner.visibility = if (closed || (postsLoaded && count == 0)) View.GONE else View.VISIBLE
+        currentBinding.introBanner.visibility = if (introClosed) View.GONE else View.VISIBLE
         val filtered = currentBinding.etSearch.text.isNotBlank() || category != "전체"
         currentBinding.tvEmptyTitle.text = if (filtered) "검색 결과가 없어요" else "아직 게시글이 없어요"
         currentBinding.tvEmptyMessage.text = if (filtered) "다른 검색어로 다시 검색해 보세요." else "첫 번째 이야기를 작성해 보세요!"

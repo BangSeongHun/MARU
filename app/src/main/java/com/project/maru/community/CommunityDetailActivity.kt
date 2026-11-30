@@ -146,6 +146,7 @@ class CommunityDetailActivity : AppCompatActivity() {
             .setPositiveButton("삭제") { _, _ -> deletePost() }.show()
     }
 
+    // 삭제 중 표시를 먼저 저장해 새 댓글이나 공감이 추가되지 않게 한다.
     private fun deletePost() {
         val post = currentPost ?: return
         if (auth.currentUser?.uid != post.ownerId) return
@@ -165,6 +166,7 @@ class CommunityDetailActivity : AppCompatActivity() {
             .addOnFailureListener { error -> showDeleteError(error) }
     }
 
+    // 댓글, 공감, 조회 기록을 모두 지운 뒤 게시글 문서를 삭제한다.
     private fun deleteCommentBatch(index: Int = 0) {
         val collections = listOf(CommunityFirestore.COMMENTS, "reactions", "views")
         if (index == collections.size) {
@@ -300,6 +302,7 @@ class CommunityDetailActivity : AppCompatActivity() {
         binding.btnLike.isEnabled = postAvailable && !post.deleting && socialReady && !likeBusy
     }
 
+    // 공감 수, 조회수와 내 공감 상태를 실시간으로 반영한다.
     private fun watchSocial() {
         postListener?.remove(); reactionListener?.remove()
         val uid = auth.currentUser?.uid ?: return

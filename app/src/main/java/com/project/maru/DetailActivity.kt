@@ -95,15 +95,12 @@ class DetailActivity : AppCompatActivity() {
             imageUrl = imageUrl.takeIf { it.isNotBlank() }, targetAge = targetAge, region = region,
             startDate = ExperiencePeriod.parseApiDate(intent.getStringExtra(EXTRA_START_DATE)),
             endDate = ExperiencePeriod.parseApiDate(intent.getStringExtra(EXTRA_END_DATE)))
-        val scheduleButton = Button(this).apply {
-            text = "내 일정에 추가"
-            setOnClickListener { ScheduleUi.showEditor(this@DetailActivity,
+        // 일정 버튼의 크기와 여백은 XML에서 지정한다.
+        findViewById<Button>(R.id.buttonAddSchedule).setOnClickListener {
+            ScheduleUi.showEditor(this,
                 date = event.startDate?.takeIf { !it.isBefore(java.time.LocalDate.now()) } ?: java.time.LocalDate.now(),
-                initialTitle = title, initialNote = place, eventId = eventReviewId(title, place, date)) }
+                initialTitle = title, initialNote = place, eventId = eventReviewId(title, place, date))
         }
-        val officialButton = findViewById<Button>(R.id.btnOfficialSite)
-        (officialButton.parent as android.view.ViewGroup).addView(scheduleButton,
-            (officialButton.parent as android.view.ViewGroup).indexOfChild(officialButton) + 1)
         val favorites = FavoriteStore(this) { message -> Toast.makeText(this, message, Toast.LENGTH_SHORT).show() }
         favorites.onChanged = {
             favorite.isSelected = favorites.isSaved(event)

@@ -49,6 +49,7 @@ class DiaryHomeActivity : DiaryActivity() {
         outState.putString("date", binding.calendar.selectedDate.toString())
         super.onSaveInstanceState(outState)
     }
+    // 내 일기를 불러와 달력과 감정 집계에 반영한다.
     private fun load() {
         if (!active()) return
         val number = ++requestNumber
@@ -120,6 +121,7 @@ class DiaryHomeActivity : DiaryActivity() {
         binding.btnAction.isEnabled = ready && date <= DiaryDates.today()
         binding.btnAction.alpha = if (binding.btnAction.isEnabled) 1f else 0.45f
     }
+    // 선택한 날짜에 일기가 있으면 상세 화면, 없으면 작성 화면을 연다.
     private fun openSelected() {
         val date = binding.calendar.selectedDate
         if (!ready || date > DiaryDates.today()) return

@@ -50,6 +50,7 @@ class DiaryDetailActivity : DiaryActivity() {
         binding.btnEdit.alpha = if (enabled) 1f else 0.4f
         binding.btnDelete.alpha = binding.btnEdit.alpha
     }
+    // 선택한 날짜의 일기를 불러와 감정과 본문을 표시한다.
     private fun load() {
         if (!active()) return
         val number = ++requestNumber

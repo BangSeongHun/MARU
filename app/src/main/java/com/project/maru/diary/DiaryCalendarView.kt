@@ -41,6 +41,7 @@ class DiaryCalendarView @JvmOverloads constructor(context: Context, attrs: Attri
         }
         render()
     }
+    // 일기가 있는 날짜를 전달받아 달력 표시를 갱신한다.
     fun setEntries(entries: List<DiaryEntry>) {
         moods = entries.associate { it.date to it.mood }
         render()
